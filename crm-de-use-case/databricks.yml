@@ -1,0 +1,60 @@
+# Bundle for the VWFS CRM use case. Resources live in resources/*.yml; the entity volumes and
+# pipelines in resources/generated/ are written by generate.py (D1, D5 in docs/architecture.md).
+#
+# Everything marked TODO is a placeholder until the workspaces exist.
+# Do not commit workspace hosts, profiles or secrets that are developer-specific.
+
+bundle:
+  name: crm_de
+
+include:
+  - resources/*.yml
+  - resources/generated/*/*.yml
+
+# Earlier work that is not used for now (see archive/README.md) is not deployed.
+sync:
+  exclude:
+    - archive/**
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment (provisioned by the platform team via Terraform).
+    # Name pattern: <country>_<department>_<use-case>_<environment> (docs/architecture.md, D2).
+    default: TODO_catalog
+  # Schema names follow the fixed vocabulary in docs/architecture.md (D2, proposed).
+  # The environment lives in the catalog name, so these are identical per target.
+  bronze_schema:
+    description: Schema for the Bronze entity tables (raw messages as streaming tables).
+    default: bronze
+  silver_schema:
+    description: Schema for the Silver entity tables (already in the shape Salesforce needs, D5).
+    default: silver
+  landing_schema:
+    description: Schema holding one landing volume per entity for the raw files.
+    default: landing
+  run_as_principal:
+    description: Service principal application ID used to run deployed resources (all stages except development). Not used yet.
+    default: TODO_service_principal
+
+targets:
+  development:
+    default: true
+    mode: development
+    workspace:
+      host: https://adb-7405605579231577.17.azuredatabricks.net  # sbx_learning sandbox, used for the prototype
+    variables:
+      catalog: de_iqd_learning_sandbox
+
+  production:
+    mode: production
+    workspace:
+      host: https://TODO-production-workspace.azuredatabricks.net
+    variables:
+      catalog: TODO_production_catalog
+    # `bundle destroy` must not drop production data. The generated landing volumes are not
+    # protected yet: generate.py would have to add it (open point in D5).
+    resources:
+      schemas:
+        bronze: {lifecycle: {prevent_destroy: true}}
+        silver: {lifecycle: {prevent_destroy: true}}
+        landing: {lifecycle: {prevent_destroy: true}}

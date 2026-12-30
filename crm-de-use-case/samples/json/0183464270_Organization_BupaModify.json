@@ -1,0 +1,651 @@
+{
+  "BusinessPartnerMessage": {
+    "BusinessPartnerId": "0183464270",
+    "ExternalIdentifiers": {
+      "ExternalIdentifier": [
+        {
+          "IsInactive": "false",
+          "Id": "223345",
+          "Role": "BusinessPartnerAccipiens",
+          "Application": "ACCIPIENS"
+        }
+      ]
+    },
+    "BusinessPartnerHeader": {
+      "IsRestricted": "false"
+    },
+    "LastChangedDate": "2022-02-01",
+    "LastChangedTime": "13:00:22",
+    "LastChangedBy": "DKX8ZV0",
+    "InOrderControl": {
+      "QueueID": "BP0183464270",
+      "Counter": "000000003",
+      "ExceptionMode": "CompleteLoad"
+    },
+    "TestMode": "false",
+    "LegacyLandscapeContext": {
+      "LogicalLandscape": "QualityAssurance",
+      "HostName": "a02f3t",
+      "SystemName": "F3T",
+      "Client": "103",
+      "LogicalUnitOfWorkId": "20220201120022.8511050",
+      "RequestId": "2022-02-01-12.00.23.107493"
+    },
+    "Partner": {
+      "Method": "Create",
+      "Type": "Organization",
+      "Kind": "OrganizationCommon",
+      "Roles": {
+        "Role": [
+          {
+            "Type": "CentralBusinessPartner"
+          }
+        ]
+      },
+      "KredisName1": "Martins Systemtest AG",
+      "LeasisName1": "Martins Systemtest AG",
+      "ArchivingFlag": "false",
+      "InactiveStatus": {
+        "InactiveFlag": "false"
+      },
+      "AuthorizationGroup": "Customer",
+      "BusinessArea": "Corporate",
+      "BusinessSegment": "Corporate",
+      "QualityLevel": "QS00",
+      "RiskWeighting": {
+        "Weighting": "100",
+        "ValidFrom": "2022-01-31"
+      },
+      "Organization": {
+        "Name": {
+          "Name": "Martins Systemtest AG"
+        },
+        "LegalForm": "Corporation",
+        "InvestmentSubsidyAuthorized": "false",
+        "IsLegalDependantBranch": "false",
+        "CraftsmanFlag": "initial",
+        "Rating": {
+          "RiskClassification": {
+            "IsPublicAuthority": "false"
+          }
+        },
+        "BeneficialOwnerFlag": "VerifyingEntriesNecessary",
+        "BeneficialOwnerDetails": {
+          "Dates": {
+            "Date": [
+              {
+                "Type": "ValidFrom",
+                "Value": "2022-01-31"
+              },
+              {
+                "Type": "ValidTo",
+                "Value": "2023-01-31"
+              }
+            ]
+          }
+        }
+      },
+      "AbstractOfAccountWithoutAdvertising": "false",
+      "OnlinePOBoxExists": "false",
+      "FrenchData": {
+        "FrenchSectorCodeForRegistration": "010"
+      },
+      "IsOnlineAccount": "false",
+      "ElectronicDocumentHandling": "Unknown",
+      "GroupsOfProfession": {
+        "ProfessionGroup": [
+          null
+        ]
+      },
+      "IndustrySectors": {
+        "SectorOfIndustry": [
+          null
+        ]
+      },
+      "DataProtection": {
+        "UseOnlyWithCompanyCode": null,
+        "ClauseDeclinedFlag": "false",
+        "CompanyCodes": {
+          "CompanyCode": [
+            {
+              "Code": "VWBankGmbH",
+              "AssignedToSince": "2022-01-31",
+              "HasAgreedToElectronicComm": "false"
+            }
+          ]
+        },
+        "DataExchangeBlockades": {
+          "DataExchangeBlockade": [
+            {
+              "CompanyCode": "DataProtectionComplete",
+              "BlockedIndicator": "false"
+            },
+            {
+              "CompanyCode": "DataProtectionCorporation",
+              "BlockedIndicator": "false"
+            },
+            {
+              "CompanyCode": "DataProtectionFSAG",
+              "BlockedIndicator": "false"
+            },
+            {
+              "CompanyCode": "DataProtectionDealer",
+              "BlockedIndicator": "false"
+            },
+            {
+              "CompanyCode": "DataProtectionInsurance",
+              "BlockedIndicator": "false"
+            }
+          ]
+        }
+      },
+      "MarketingData": {
+        "MarketingAllowances": {
+          "MarketingAllowance": [
+            {
+              "BrandCode": "BankDirectbank",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "BankAutomotive",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "BankCompanyCustomers",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "Leasing",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "VVD",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "CarmobilityGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "MANFinancialServicesGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "VWFSAG",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "MobilityTraderGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "EuroMobilGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "LogPayTSGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "SunhillGmbH",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "VWInsuranceAG",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "Trade",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "VWGroup",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            },
+            {
+              "BrandCode": "VolkswagenAutoversicherungAG",
+              "MarketingBlockades": {
+                "MarketingBlockade": [
+                  {
+                    "BlockType": "Letter",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Phone",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "Email",
+                    "BlockedIndicator": "false"
+                  },
+                  {
+                    "BlockType": "SMSAndOther",
+                    "BlockedIndicator": "false"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "PreprocessedLetterParts": {
+        "PreprocessedLetterPart": [
+          {
+            "Type": "NameInAddress",
+            "Value": "Martins Systemtest AG",
+            "Language": "DE"
+          },
+          {
+            "Type": "Salutation",
+            "Value": "Sehr geehrte Damen und Herren,",
+            "Language": "DE"
+          }
+        ]
+      },
+      "Caution": {
+        "Status": "NoSuspicion"
+      },
+      "IsLossBasel2": "false"
+    },
+    "Addresses": {
+      "Address": [
+        {
+          "Method": "Create",
+          "AddressId": "0111966879",
+          "ExternalIdentifiers": {
+            "ExternalIdentifier": [
+              {
+                "Identifiers": {
+                  "Identifier": [
+                    {
+                      "Value": "20220131091545,958_1"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "IsStandard": "true",
+          "Street": "Ritterbrunnen",
+          "HouseNumber": "88",
+          "District": "Innenstadt",
+          "PostalCode": "38100",
+          "City": "Braunschweig",
+          "Region": "Niedersachsen",
+          "Country": "DE",
+          "CountrySymbol": "DE",
+          "ValidityPeriod": {
+            "FromDate": "2022-01-31",
+            "ToDate": "9999-12-31"
+          },
+          "POBox": {
+            "NoNumber": "false",
+            "PostalCode": null
+          },
+          "Usages": {
+            "Usage": [
+              {
+                "IsStandard": "false",
+                "Type": "Default",
+                "ValidityPeriod": {
+                  "FromDate": "2022-01-31",
+                  "ToDate": "9999-12-31"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "RegistrationData": {
+      "NonResidentAttribute": {
+        "Country": "DE",
+        "NonResidentCountry": "DE",
+        "NonResidentCountryCounter": "1",
+        "NonResidentValidFrom": "20220131101546",
+        "IsUnderExamination": "false"
+      },
+      "SectorIdentifier": "OtherGermanEnterprises"
+    },
+    "DrivingLicence": {
+      "Id": null,
+      "ExistingCopy": "false",
+      "HasDrivingLicence": "false"
+    },
+    "BusinessObjects": {
+      "BusinessObject": [
+        {
+          "ReferenceType": "DistributionList",
+          "DistributionList": {
+            "BusinessPartnerId": "0183464270",
+            "InOrderControl": {
+              "QueueID": "DL0183464270",
+              "Counter": "000000005",
+              "ExceptionMode": "CompleteLoad"
+            },
+            "Entries": {
+              "Entry": [
+                {
+                  "Method": "Create",
+                  "Target": {
+                    "IsInactive": "false",
+                    "TargetRole": "BusinessPartnerAccipiens",
+                    "TargetId": "223345",
+                    "TargetSystem": "ACCIPIENS"
+                  },
+                  "IsMajorCustomer": "false",
+                  "DistributionStamp": {
+                    "LastDate": "2022-02-01",
+                    "LastTime": "13:00:22",
+                    "Distributor": "DKX8ZV0"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "LegacyInformations": {
+      "LegacyInformation": [
+        {
+          "CompanyCode": "VWBankGmbH",
+          "IsMajorCustomer": "false",
+          "Variations": {
+            "Variation": [
+              {
+                "Name": "IsMANFinanceCustomer",
+                "Value": "false"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

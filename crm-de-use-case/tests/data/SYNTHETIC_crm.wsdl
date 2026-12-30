@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SYNTHETIC, invented for the tests only (tests/test_generate.py). It is NOT the real WSDL, says
+  nothing about what the real interface looks like and is not used by the pipelines.
+  It deliberately contains the awkward parts a real WSDL tends to have: a target namespace,
+  a shared complex type, a wrapper element with a repeating child, optional fields,
+  a restricted simple type, and an extension.
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://example.invalid/crm/asynchronous"
+                  targetNamespace="http://example.invalid/crm/asynchronous">
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://example.invalid/crm/asynchronous" elementFormDefault="unqualified">
+
+      <!-- Shared types -->
+      <xsd:simpleType name="CountryCode">
+        <xsd:restriction base="xsd:string"><xsd:maxLength value="2"/></xsd:restriction>
+      </xsd:simpleType>
+
+      <xsd:complexType name="AddressType">
+        <xsd:sequence>
+          <xsd:element name="Street" type="xsd:string"/>
+          <xsd:element name="City" type="xsd:string"/>
+          <xsd:element name="PostalCode" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="Country" type="tns:CountryCode"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="MessageHeaderType">
+        <xsd:sequence>
+          <xsd:element name="LastChangedDate" type="xsd:date"/>
+          <xsd:element name="LastChangedBy" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Entity 1: customer, with a nested address and a wrapper holding repeating contacts -->
+      <xsd:element name="CustomerMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="CustomerId" type="xsd:string"/>
+            <xsd:element name="Name" type="xsd:string"/>
+            <xsd:element name="BirthDate" type="xsd:date" minOccurs="0"/>
+            <xsd:element name="IsActive" type="xsd:boolean"/>
+            <xsd:element name="Address" type="tns:AddressType" minOccurs="0"/>
+            <xsd:element name="Contacts" minOccurs="0">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Contact" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Kind" type="xsd:string"/>
+                        <xsd:element name="Value" type="xsd:string"/>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Header" type="tns:MessageHeaderType"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Entity 2: contract, with numbers and timestamps -->
+      <xsd:element name="ContractMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ContractId" type="xsd:string"/>
+            <xsd:element name="CustomerId" type="xsd:string"/>
+            <xsd:element name="StartDate" type="xsd:date"/>
+            <xsd:element name="EndDate" type="xsd:date" minOccurs="0"/>
+            <xsd:element name="MonthlyAmount" type="xsd:decimal"/>
+            <xsd:element name="TermMonths" type="xsd:int"/>
+            <xsd:element name="SignedAt" type="xsd:dateTime" minOccurs="0"/>
+            <xsd:element name="Header" type="tns:MessageHeaderType"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Entity 3: payment, using an extension of a shared type -->
+      <xsd:complexType name="PaymentBase">
+        <xsd:sequence>
+          <xsd:element name="PaymentId" type="xsd:string"/>
+          <xsd:element name="ContractId" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:element name="PaymentMessage">
+        <xsd:complexType>
+          <xsd:complexContent>
+            <xsd:extension base="tns:PaymentBase">
+              <xsd:sequence>
+                <xsd:element name="Amount" type="xsd:decimal"/>
+                <xsd:element name="PaidOn" type="xsd:date"/>
+                <xsd:element name="Header" type="tns:MessageHeaderType"/>
+              </xsd:sequence>
+            </xsd:extension>
+          </xsd:complexContent>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- The service part is not used by the generator. It is here so the file looks like a WSDL. -->
+  <wsdl:message name="CustomerMessageIn"><wsdl:part name="body" element="tns:CustomerMessage"/></wsdl:message>
+  <wsdl:message name="ContractMessageIn"><wsdl:part name="body" element="tns:ContractMessage"/></wsdl:message>
+  <wsdl:message name="PaymentMessageIn"><wsdl:part name="body" element="tns:PaymentMessage"/></wsdl:message>
+  <wsdl:portType name="CrmAsynchronous">
+    <wsdl:operation name="ReceiveCustomer"><wsdl:input message="tns:CustomerMessageIn"/></wsdl:operation>
+    <wsdl:operation name="ReceiveContract"><wsdl:input message="tns:ContractMessageIn"/></wsdl:operation>
+    <wsdl:operation name="ReceivePayment"><wsdl:input message="tns:PaymentMessageIn"/></wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

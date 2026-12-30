@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  INFERRED from the XML samples in samples/xml/ by infer_xsd.py. This is NOT the real WSDL.
+  Only the <types> part exists, and it is a guess: an element is "required" if it is in every sample,
+  repeating elements are only those that repeat inside a sample (or are plural wrappers), and only dates
+  and booleans are typed (the rest is string).
+  Do not edit by hand (rerun infer_xsd.py). Replace it with the real WSDL when it is available.
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://vwfsag.de/BusinessPartner/asynchronous" elementFormDefault="unqualified">
+      <xsd:element name="BusinessPartnerMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="BusinessPartnerId" type="xsd:string" />
+            <xsd:element name="ExternalIdentifiers">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="ExternalIdentifier" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="IsInactive" type="xsd:boolean" />
+                        <xsd:element name="Id" type="xsd:string" />
+                        <xsd:element name="Role" type="xsd:string" />
+                        <xsd:element name="Application" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="BusinessPartnerHeader">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="IsRestricted" type="xsd:boolean" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="LastChangedDate" type="xsd:date" />
+            <xsd:element name="LastChangedTime" type="xsd:string" />
+            <xsd:element name="LastChangedBy" type="xsd:string" />
+            <xsd:element name="InOrderControl">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="QueueID" type="xsd:string" />
+                  <xsd:element name="Counter" type="xsd:string" />
+                  <xsd:element name="ExceptionMode" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="TestMode" type="xsd:boolean" />
+            <xsd:element name="LegacyLandscapeContext">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="LogicalLandscape" type="xsd:string" />
+                  <xsd:element name="HostName" type="xsd:string" />
+                  <xsd:element name="SystemName" type="xsd:string" />
+                  <xsd:element name="Client" type="xsd:string" />
+                  <xsd:element name="LogicalUnitOfWorkId" type="xsd:string" />
+                  <xsd:element name="RequestId" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Partner">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Method" type="xsd:string" />
+                  <xsd:element name="Type" type="xsd:string" />
+                  <xsd:element name="Kind" type="xsd:string" />
+                  <xsd:element name="Roles">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Role" maxOccurs="unbounded">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Type" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="KredisName1" type="xsd:string" />
+                  <xsd:element name="LeasisName1" type="xsd:string" />
+                  <xsd:element name="ArchivingFlag" type="xsd:boolean" />
+                  <xsd:element name="InactiveStatus">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="InactiveFlag" type="xsd:boolean" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="AuthorizationGroup" type="xsd:string" />
+                  <xsd:element name="BusinessArea" type="xsd:string" />
+                  <xsd:element name="BusinessSegment" type="xsd:string" />
+                  <xsd:element name="QualityLevel" type="xsd:string" />
+                  <xsd:element name="RiskWeighting">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Weighting" type="xsd:string" />
+                        <xsd:element name="ValidFrom" type="xsd:date" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="Organization">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Name">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Name" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="LegalForm" type="xsd:string" />
+                        <xsd:element name="InvestmentSubsidyAuthorized" type="xsd:boolean" />
+                        <xsd:element name="IsLegalDependantBranch" type="xsd:boolean" />
+                        <xsd:element name="CraftsmanFlag" type="xsd:string" />
+                        <xsd:element name="Rating">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="RiskClassification">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="IsPublicAuthority" type="xsd:boolean" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="BeneficialOwnerFlag" type="xsd:string" />
+                        <xsd:element name="BeneficialOwnerDetails">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Dates">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="Date" maxOccurs="unbounded">
+                                      <xsd:complexType>
+                                        <xsd:sequence>
+                                          <xsd:element name="Type" type="xsd:string" />
+                                          <xsd:element name="Value" type="xsd:date" />
+                                        </xsd:sequence>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="AbstractOfAccountWithoutAdvertising" type="xsd:boolean" />
+                  <xsd:element name="OnlinePOBoxExists" type="xsd:boolean" />
+                  <xsd:element name="FrenchData">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="FrenchSectorCodeForRegistration" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="IsOnlineAccount" type="xsd:boolean" />
+                  <xsd:element name="ElectronicDocumentHandling" type="xsd:string" />
+                  <xsd:element name="GroupsOfProfession">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="ProfessionGroup" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="IndustrySectors">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="SectorOfIndustry" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="DataProtection">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="UseOnlyWithCompanyCode" type="xsd:string" />
+                        <xsd:element name="ClauseDeclinedFlag" type="xsd:boolean" />
+                        <xsd:element name="CompanyCodes">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="CompanyCode" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="Code" type="xsd:string" />
+                                    <xsd:element name="AssignedToSince" type="xsd:date" />
+                                    <xsd:element name="HasAgreedToElectronicComm" type="xsd:boolean" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="DataExchangeBlockades">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="DataExchangeBlockade" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="CompanyCode" type="xsd:string" />
+                                    <xsd:element name="BlockedIndicator" type="xsd:boolean" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="MarketingData">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="MarketingAllowances">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="MarketingAllowance" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="BrandCode" type="xsd:string" />
+                                    <xsd:element name="MarketingBlockades">
+                                      <xsd:complexType>
+                                        <xsd:sequence>
+                                          <xsd:element name="MarketingBlockade" maxOccurs="unbounded">
+                                            <xsd:complexType>
+                                              <xsd:sequence>
+                                                <xsd:element name="BlockType" type="xsd:string" />
+                                                <xsd:element name="BlockedIndicator" type="xsd:boolean" />
+                                              </xsd:sequence>
+                                            </xsd:complexType>
+                                          </xsd:element>
+                                        </xsd:sequence>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="PreprocessedLetterParts">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="PreprocessedLetterPart" maxOccurs="unbounded">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Type" type="xsd:string" />
+                              <xsd:element name="Value" type="xsd:string" />
+                              <xsd:element name="Language" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="Caution">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Status" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="IsLossBasel2" type="xsd:boolean" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Addresses">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Address" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Method" type="xsd:string" />
+                        <xsd:element name="AddressId" type="xsd:string" />
+                        <xsd:element name="ExternalIdentifiers">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="ExternalIdentifier" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="Identifiers">
+                                      <xsd:complexType>
+                                        <xsd:sequence>
+                                          <xsd:element name="Identifier" maxOccurs="unbounded">
+                                            <xsd:complexType>
+                                              <xsd:sequence>
+                                                <xsd:element name="Value" type="xsd:string" />
+                                              </xsd:sequence>
+                                            </xsd:complexType>
+                                          </xsd:element>
+                                        </xsd:sequence>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="IsStandard" type="xsd:boolean" />
+                        <xsd:element name="Street" type="xsd:string" />
+                        <xsd:element name="HouseNumber" type="xsd:string" />
+                        <xsd:element name="District" type="xsd:string" />
+                        <xsd:element name="PostalCode" type="xsd:string" />
+                        <xsd:element name="City" type="xsd:string" />
+                        <xsd:element name="Region" type="xsd:string" />
+                        <xsd:element name="Country" type="xsd:string" />
+                        <xsd:element name="CountrySymbol" type="xsd:string" />
+                        <xsd:element name="ValidityPeriod">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="FromDate" type="xsd:date" />
+                              <xsd:element name="ToDate" type="xsd:date" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="POBox">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="NoNumber" type="xsd:boolean" />
+                              <xsd:element name="PostalCode" type="xsd:string" />
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                        <xsd:element name="Usages">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Usage" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="IsStandard" type="xsd:boolean" />
+                                    <xsd:element name="Type" type="xsd:string" />
+                                    <xsd:element name="ValidityPeriod">
+                                      <xsd:complexType>
+                                        <xsd:sequence>
+                                          <xsd:element name="FromDate" type="xsd:date" />
+                                          <xsd:element name="ToDate" type="xsd:date" />
+                                        </xsd:sequence>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="RegistrationData">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="NonResidentAttribute">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Country" type="xsd:string" />
+                        <xsd:element name="NonResidentCountry" type="xsd:string" />
+                        <xsd:element name="NonResidentCountryCounter" type="xsd:string" />
+                        <xsd:element name="NonResidentValidFrom" type="xsd:string" />
+                        <xsd:element name="IsUnderExamination" type="xsd:boolean" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                  <xsd:element name="SectorIdentifier" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="DrivingLicence">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Id" type="xsd:string" />
+                  <xsd:element name="ExistingCopy" type="xsd:boolean" />
+                  <xsd:element name="HasDrivingLicence" type="xsd:boolean" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="BusinessObjects">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="BusinessObject" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="ReferenceType" type="xsd:string" />
+                        <xsd:element name="DistributionList">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="BusinessPartnerId" type="xsd:string" />
+                              <xsd:element name="InOrderControl">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="QueueID" type="xsd:string" />
+                                    <xsd:element name="Counter" type="xsd:string" />
+                                    <xsd:element name="ExceptionMode" type="xsd:string" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                              <xsd:element name="Entries">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="Entry" maxOccurs="unbounded">
+                                      <xsd:complexType>
+                                        <xsd:sequence>
+                                          <xsd:element name="Method" type="xsd:string" />
+                                          <xsd:element name="Target">
+                                            <xsd:complexType>
+                                              <xsd:sequence>
+                                                <xsd:element name="IsInactive" type="xsd:boolean" />
+                                                <xsd:element name="TargetRole" type="xsd:string" />
+                                                <xsd:element name="TargetId" type="xsd:string" />
+                                                <xsd:element name="TargetSystem" type="xsd:string" />
+                                              </xsd:sequence>
+                                            </xsd:complexType>
+                                          </xsd:element>
+                                          <xsd:element name="IsMajorCustomer" type="xsd:boolean" />
+                                          <xsd:element name="DistributionStamp">
+                                            <xsd:complexType>
+                                              <xsd:sequence>
+                                                <xsd:element name="LastDate" type="xsd:date" />
+                                                <xsd:element name="LastTime" type="xsd:string" />
+                                                <xsd:element name="Distributor" type="xsd:string" />
+                                              </xsd:sequence>
+                                            </xsd:complexType>
+                                          </xsd:element>
+                                        </xsd:sequence>
+                                      </xsd:complexType>
+                                    </xsd:element>
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="LegacyInformations">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="LegacyInformation" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="CompanyCode" type="xsd:string" />
+                        <xsd:element name="IsMajorCustomer" type="xsd:boolean" />
+                        <xsd:element name="Variations">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Variation" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:sequence>
+                                    <xsd:element name="Name" type="xsd:string" />
+                                    <xsd:element name="Value" type="xsd:boolean" />
+                                  </xsd:sequence>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+</wsdl:definitions>

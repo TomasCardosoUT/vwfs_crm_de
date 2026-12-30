@@ -1,0 +1,17 @@
+# Schemas inside the platform-provisioned catalog (D2). The bundle never creates catalogs.
+# In `mode: development` the bundle prefixes these names per developer; the generated pipelines
+# therefore reference ${resources.schemas.<key>.name}, never the plain variables.
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog}
+      name: ${var.bronze_schema}
+      comment: Raw entity messages as streaming tables, one per entity (D5).
+    silver:
+      catalog_name: ${var.catalog}
+      name: ${var.silver_schema}
+      comment: Entity tables after data quality checks, in the shape Salesforce needs (D5).
+    landing:
+      catalog_name: ${var.catalog}
+      name: ${var.landing_schema}
+      comment: One landing volume per entity for the raw files.

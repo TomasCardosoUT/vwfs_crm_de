@@ -1,0 +1,27 @@
+# Development tool: writes invented XML files into the landing volumes, one per message type (src/samples_generator/generate_sample_data.py).
+# Run on demand, after the bundle is deployed (the volumes must exist):
+#   databricks bundle run sample_data
+#   databricks bundle run sample_data --params files_per_message=20,messages=business_partner,invalid_fraction=0.1
+# No schedule on purpose. Runs on serverless compute (no cluster is configured).
+resources:
+  jobs:
+    sample_data:
+      name: "[${bundle.target}] CRM DE sample data"
+      max_concurrent_runs: 1
+
+      # Job parameters reach the notebook as widgets of the same name.
+      parameters:
+        - {name: project_root, default: "${workspace.file_path}"}
+        - {name: catalog, default: "${var.catalog}"}
+        - {name: landing_schema, default: "${resources.schemas.landing.name}"}
+        - {name: messages, default: "all"}
+        - {name: files_per_message, default: "5"}
+        - {name: batches, default: "1"}
+        - {name: seconds_between_batches, default: "0"}
+        - {name: invalid_fraction, default: "0"}
+        - {name: seed, default: ""}
+
+      tasks:
+        - task_key: generate_sample_data
+          notebook_task:
+            notebook_path: ../src/samples_generator/generate_sample_data.py

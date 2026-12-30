@@ -1,0 +1,148 @@
+# Configuration for generate.py. Run `python src/entity_generator/generate.py` after every change here or to a WSDL.
+#
+# To add an entity: add an entry under `entities` (and put its WSDL file in wsdl/ if it is a new one).
+# generate.py then writes the landing volume + Bronze table of its message (once per message), the
+# Silver table of the entity, and puts it in the pipeline of its group.
+#
+# GROUPS: every entity says which `group` it belongs to, and EACH GROUP IS ONE PIPELINE. To put an entity
+# in another pipeline, change its `group:` line; to create a new pipeline, use a new group name. Put
+# entities together that can share a schedule/latency and that may fail together. A group does not
+# have to match a WSDL file. All entities of one message must be in the same group.
+#
+# MESSAGES: every message needs an entry under `messages`, by its root element:
+#   key:       the field (directly in the message) that identifies the business object the message is a
+#              snapshot of. A newer message with the same key replaces all its rows.
+#   order_by:  slash paths that decide which message is newest, compared in this order.
+# A message without any of these fields is left out of Silver (counted as an expectation on the pipeline).
+#
+# An entity is one Silver table, cut out of a message of a WSDL:
+#   group:     (required) the pipeline this entity is generated into, see above.
+#   wsdl:      the WSDL file
+#   message:   the root element of the message in that WSDL
+#   path:      what the table is made of, as a slash path from the message root. Default "." = the whole
+#              message (one row per file). A nested element (BusinessPartnerHeader) is one row per file.
+#              A repeating element (Addresses/Address) gives one row per item. A path may pass at most
+#              one repeating element, and must end at it (no lists inside lists yet).
+#   columns:   optional. {target column: source}. A source is a slash path from the message root (inside
+#              the entity's own list too, e.g. Addresses/Address/Street) or {expr: <Spark SQL>}. In an
+#              expression, fields are written with dots from the message root, e.g. `Partner`.`Type`,
+#              and `_row`.`Street` inside an entity with a repeating path. Without `columns:` every
+#              single-valued field below the path becomes a column named by its path (Partner_Type),
+#              plus the `carry` columns for child entities.
+#   carry:     optional. Message-level fields copied into a child entity without `columns:`
+#              (default: defaults.carry). Without them a row cannot be linked to its partner.
+#   row_key:   (required) the columns that identify one row of the table; its primary key. Rows with an
+#              empty row key are dropped. The table also needs the message's `key` as a column.
+#   expectations: data quality checks on the Silver columns. action: warn (keep the row and count it)
+#              | drop (drop the row) | fail (fail the pipeline update).
+#
+# `_source_file` and `_ingested_at` are always added. Silver holds what the newest message of every key
+# says: rows that a newer message no longer contains are deleted. Changing the columns of an existing table
+# does not change the table: drop it and full-refresh the pipeline.
+
+# INFERRED from the two POC XML samples by `python src/infer_xsd.py`; these are NOT the real WSDLs, replace
+# the `wsdl:` lines when they are available. (The tests use their own invented WSDL, tests/data/SYNTHETIC_crm.wsdl.)
+
+defaults:
+  carry: [BusinessPartnerId, LastChangedDate, LastChangedTime, InOrderControl/Counter]
+
+messages:
+  # The ordering is an assumption (docs/architecture.md, question 5).
+  BusinessPartnerMessage:
+    key: BusinessPartnerId
+    order_by: [LastChangedDate, LastChangedTime, InOrderControl/Counter]
+  BuPaRelationsMessage:
+    key: BusinessPartnerId
+    order_by: [LastChangedDate, LastChangedTime, InOrderControl/Counter]
+
+# Groups: each group is one pipeline plus one generated job that runs it (the job is where scheduling will
+# go; none is set yet, run it with `databricks bundle run crm_de_<group>_job`). A group used by an entity
+# needs no entry here; listing it is only documentation.
+groups:
+  business_partner:    # business partner message entities
+  partner_relation:    # partner relations message entities
+
+# Columns follow the target model (docs/proposals/gold-data-model.md) where the samples have a source. Use try_*
+# functions (try_to_timestamp, try_cast) in expressions: a malformed value should give NULL, not fail the
+# whole pipeline update. All expectations are PLACEHOLDERS (docs/architecture.md, question 10), and so are the derived columns:
+# their meaning is a reading of the field names, not confirmed.
+entities:
+
+  # ---- group business_partner: message BusinessPartnerMessage --------------------------------------
+
+  business_partner:
+    group: business_partner
+    wsdl: wsdl/INFERRED_BusinessPartnerMessage.wsdl
+    message: BusinessPartnerMessage
+    row_key: [BusinessPartnerId]
+    columns:
+      BusinessPartnerId: BusinessPartnerId
+      PartnerType: Partner/Type
+      PartnerKind: Partner/Kind
+      IsNaturalPerson: {expr: "`Partner`.`Type` = 'Person'"}
+      Status: {expr: "CASE WHEN `Partner`.`InactiveStatus`.`InactiveFlag` THEN 'Inactive' ELSE 'Active' END"}
+      LastModifiedDate: {expr: "try_to_timestamp(concat(cast(`LastChangedDate` AS STRING), ' ', `LastChangedTime`))"}
+      # No source in the samples (no person message): FirstName, LastName, DateOfBirth, Language, CreatedDate.
+    expectations:
+      - {name: business_partner_id_present, condition: "BusinessPartnerId IS NOT NULL", action: drop}
+
+  # No `columns:`: everything below the path (here only IsRestricted) plus the carry columns.
+  business_partner_header:
+    group: business_partner
+    wsdl: wsdl/INFERRED_BusinessPartnerMessage.wsdl
+    message: BusinessPartnerMessage
+    path: BusinessPartnerHeader
+    row_key: [BusinessPartnerId]
+
+  business_partner_address:
+    group: business_partner
+    wsdl: wsdl/INFERRED_BusinessPartnerMessage.wsdl
+    message: BusinessPartnerMessage
+    path: Addresses/Address
+    row_key: [AddressId]
+    columns:
+      AddressId: Addresses/Address/AddressId
+      BusinessPartnerId: BusinessPartnerId
+      Street: Addresses/Address/Street
+      HouseNumber: Addresses/Address/HouseNumber
+      PostalCode: Addresses/Address/PostalCode
+      City: Addresses/Address/City
+      Country: Addresses/Address/Country
+      ValidFrom: Addresses/Address/ValidityPeriod/FromDate
+      ValidTo: Addresses/Address/ValidityPeriod/ToDate
+      IsPrimary: Addresses/Address/IsStandard
+      LastModifiedDate: {expr: "try_to_timestamp(concat(cast(`LastChangedDate` AS STRING), ' ', `LastChangedTime`))"}
+      # AddressUsage is a list inside the address (Usages/Usage): needs lists inside lists.
+    expectations:
+      - {name: address_id_present, condition: "AddressId IS NOT NULL", action: drop}
+
+  business_partner_external_identifier:
+    group: business_partner
+    wsdl: wsdl/INFERRED_BusinessPartnerMessage.wsdl
+    message: BusinessPartnerMessage
+    path: ExternalIdentifiers/ExternalIdentifier
+    # The model's ExternalIdentifierId is not in the messages; the same Id occurs in several applications.
+    row_key: [BusinessPartnerId, Application, Role, Id]
+    expectations:
+      - {name: id_present, condition: "Id IS NOT NULL", action: drop}
+
+  # ---- group partner_relation: message BuPaRelationsMessage ----------------------------------------
+
+  partner_relation:
+    group: partner_relation
+    wsdl: wsdl/INFERRED_BuPaRelationsMessage.wsdl
+    message: BuPaRelationsMessage
+    path: Relations/Relation
+    row_key: [PartnerRelationId]
+    columns:
+      PartnerRelationId: Relations/Relation/RelationId
+      # The partner whose message last sent the relation; a relation that leaves that message is deleted.
+      BusinessPartnerId: BusinessPartnerId
+      Partner1: Relations/Relation/Partner1
+      Partner2: Relations/Relation/Partner2
+      Type: Relations/Relation/Type
+      ValidFrom: Relations/Relation/ValidDateFrom
+      ValidTo: Relations/Relation/ValidDateTo
+      LastModifiedDate: {expr: "try_to_timestamp(concat(cast(`LastChangedDate` AS STRING), ' ', `LastChangedTime`))"}
+    expectations:
+      - {name: partners_present, condition: "Partner1 IS NOT NULL AND Partner2 IS NOT NULL", action: drop}

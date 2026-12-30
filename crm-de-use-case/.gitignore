@@ -1,0 +1,20 @@
+# Reference material (not part of this project)
+databricks-skills/
+vwfs_salesforce_poc_reconstruction/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Databricks local config / secrets
+.databricks/
+.env
+*.env
+.mcp.json

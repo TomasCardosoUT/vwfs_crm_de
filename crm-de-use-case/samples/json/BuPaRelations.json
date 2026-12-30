@@ -1,0 +1,78 @@
+{
+  "BuPaRelationsMessage": {
+    "LastChangedDate": "2026-09-11",
+    "LastChangedTime": "13:09:55",
+    "LastChangedBy": "BATCH_ZGP",
+    "InOrderControl": {
+      "QueueID": "PR0013305323",
+      "Counter": "000000012",
+      "ExceptionMode": "CompleteLoad"
+    },
+    "TestMode": "false",
+    "BusinessPartnerId": "0013305323",
+    "LegacyLandscapeContext": {
+      "LogicalLandscape": "QualityAssurance",
+      "HostName": "a02f3t",
+      "SystemName": "F3T",
+      "Client": "103",
+      "LogicalUnitOfWorkId": "20260911110955.7863110",
+      "RequestId": "2026-09-11-11.09.55.861809"
+    },
+    "ExternalIdentifiers": {
+      "ExternalIdentifier": [
+        {
+          "IsInactive": "false",
+          "Id": "1026350",
+          "Role": "Customer",
+          "Application": "KREDIS"
+        },
+        {
+          "IsInactive": "false",
+          "Id": "909932691",
+          "Role": "PrivateCarLessee",
+          "Application": "LEASIS"
+        },
+        {
+          "IsInactive": "false",
+          "Id": "808747109",
+          "Role": "PrivateCarLessee",
+          "Application": "LEASIS"
+        },
+        {
+          "IsInactive": "false",
+          "Id": "1026350",
+          "Role": "Customer",
+          "Application": "BCA"
+        },
+        {
+          "IsInactive": "false",
+          "Id": "13305323",
+          "Role": "Customer",
+          "Application": "IBA"
+        }
+      ]
+    },
+    "Relations": {
+      "Relation": [
+        {
+          "Method": "Create",
+          "RelationId": "000002219835",
+          "Type": "LegalRepresentative",
+          "Partner1": "0013305323",
+          "Partner2": "0128792320",
+          "ValidDateFrom": "2013-07-02",
+          "ValidDateTo": "2031-03-10"
+        },
+        {
+          "Method": "Create",
+          "RelationId": "000002219835",
+          "Type": "LegalRepresentative",
+          "Partner1": "0013305323",
+          "Partner2": "0127072165",
+          "ValidDateFrom": "2013-07-02",
+          "ValidDateTo": "2031-03-10"
+        }
+      ]
+    }
+  }
+}

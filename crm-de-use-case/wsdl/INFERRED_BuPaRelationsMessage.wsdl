@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  INFERRED from the XML samples in samples/xml/ by infer_xsd.py. This is NOT the real WSDL.
+  Only the <types> part exists, and it is a guess: an element is "required" if it is in every sample,
+  repeating elements are only those that repeat inside a sample (or are plural wrappers), and only dates
+  and booleans are typed (the rest is string).
+  Do not edit by hand (rerun infer_xsd.py). Replace it with the real WSDL when it is available.
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://vwfsag.de/PartnerRelations/asynchronous" elementFormDefault="unqualified">
+      <xsd:element name="BuPaRelationsMessage">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="LastChangedDate" type="xsd:date" />
+            <xsd:element name="LastChangedTime" type="xsd:string" />
+            <xsd:element name="LastChangedBy" type="xsd:string" />
+            <xsd:element name="InOrderControl">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="QueueID" type="xsd:string" />
+                  <xsd:element name="Counter" type="xsd:string" />
+                  <xsd:element name="ExceptionMode" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="TestMode" type="xsd:boolean" />
+            <xsd:element name="BusinessPartnerId" type="xsd:string" />
+            <xsd:element name="LegacyLandscapeContext">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="LogicalLandscape" type="xsd:string" />
+                  <xsd:element name="HostName" type="xsd:string" />
+                  <xsd:element name="SystemName" type="xsd:string" />
+                  <xsd:element name="Client" type="xsd:string" />
+                  <xsd:element name="LogicalUnitOfWorkId" type="xsd:string" />
+                  <xsd:element name="RequestId" type="xsd:string" />
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="ExternalIdentifiers">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="ExternalIdentifier" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="IsInactive" type="xsd:boolean" />
+                        <xsd:element name="Id" type="xsd:string" />
+                        <xsd:element name="Role" type="xsd:string" />
+                        <xsd:element name="Application" type="xsd:string" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="Relations">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Relation" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Method" type="xsd:string" />
+                        <xsd:element name="RelationId" type="xsd:string" />
+                        <xsd:element name="Type" type="xsd:string" />
+                        <xsd:element name="Partner1" type="xsd:string" />
+                        <xsd:element name="Partner2" type="xsd:string" />
+                        <xsd:element name="ValidDateFrom" type="xsd:date" />
+                        <xsd:element name="ValidDateTo" type="xsd:date" />
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+</wsdl:definitions>
